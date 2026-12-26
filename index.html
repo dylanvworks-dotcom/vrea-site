@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VREA | Vaccaro Real Estate Associates</title>
+<meta name="description" content="VREA is a real estate platform focused on access, insight and distribution across the capital markets ecosystem.">
+<meta property="og:title" content="VREA | Vaccaro Real Estate Associates">
+<meta property="og:description" content="Access, insight and distribution across the capital markets ecosystem.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://dylanvworks-dotcom.github.io/vrea-site/">
+<meta property="og:image" content="https://dylanvworks-dotcom.github.io/vrea-site/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- preview only: remove this line when the site goes live on its own domain -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111213">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="preload" href="assets/raleway.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Raleway;src:url(assets/raleway.woff2) format("woff2");font-weight:200 600;font-display:swap}
+:root{--ink:#111213;--ink-2:#1a1b1d;--paper:#f0ebe4;--white:#fff;--on-dark:#c9c7c3;--on-paper:#45433f;--line-d:rgba(255,255,255,.18);--line-p:rgba(17,18,19,.2);--gut:clamp(1.25rem,5vw,5rem);--sec:clamp(5rem,11vw,10rem)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--ink);color:var(--on-dark);font:400 1.0625rem/1.7 Raleway,"Helvetica Neue",Arial,sans-serif;font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+ul{list-style:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:5px}
+.wrap{max-width:80rem;margin-inline:auto;padding-inline:var(--gut)}
+h2{font-weight:300;font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.12;letter-spacing:-.01em;color:var(--white);text-wrap:balance}
+section{scroll-margin-top:0}
+
+/* navigation: the glass bar of the current site */
+.nav{position:fixed;z-index:10;top:max(1rem,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;gap:clamp(1.1rem,3.4vw,2.5rem);padding:.45rem clamp(1.2rem,3vw,2.1rem);border-radius:99px;background:rgba(40,41,43,.5);border:1px solid rgba(255,255,255,.26);-webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%)}
+.nav a{color:#fff;text-decoration:none;font-size:.875rem;font-weight:500;padding:.55rem 0;white-space:nowrap}
+.nav a:hover{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:1px}
+
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:#777;color:#fff}
+.hero picture,.skyline picture,.contact picture{position:absolute;inset:0}
+.hero img,.skyline picture img,.contact picture img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,18,19,.62),rgba(17,18,19,.3) 50%,rgba(17,18,19,0) 72%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:9vh}
+.hero h1{font-weight:300;font-size:clamp(4.5rem,12.5vw,11rem);line-height:.95;letter-spacing:.02em;margin-left:-.03em}
+.hero h1 span{display:block;font-weight:400;font-size:clamp(1rem,1.75vw,1.5rem);line-height:1.4;letter-spacing:.02em;margin:1.6rem 0 0 .2em}
+
+.about{background:var(--paper);color:var(--on-paper);padding-block:var(--sec)}
+.about h2{color:var(--ink);max-width:21ch}
+.about .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(1.5rem,4vw,4rem);margin-top:clamp(3rem,6vw,5.5rem)}
+.about .cols div{border-top:1px solid var(--ink);padding-top:1.25rem}
+.about h3{font-weight:500;font-size:1.25rem;color:var(--ink);margin-bottom:.5rem}
+
+.events{padding-block:var(--sec)}
+.event{display:grid;grid-template-columns:7fr 5fr;gap:clamp(2rem,5vw,5rem);align-items:stretch;margin-top:clamp(3.5rem,7vw,6.5rem)}
+.event>img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.event .info{display:flex;flex-direction:column}
+.event h3{font-weight:300;font-size:clamp(1.75rem,2.8vw,2.4rem);line-height:1.2;color:#fff}
+.event .meta{margin-top:.6rem}
+.sponsors{margin-top:auto;padding-top:2rem}
+.sponsors p{font-size:.9375rem;border-top:1px solid var(--line-d);padding-top:1rem;margin-bottom:1.25rem}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 2rem;align-items:center}
+.logos img{width:100%;height:2.1rem;object-fit:contain;object-position:left center}
+.logos img,.network img{filter:brightness(0) invert(1);opacity:.88}
+.logos img.keep{filter:grayscale(1) brightness(1.5)}
+.logos .lead{grid-column:1/-1}
+.logos .lead img{height:1.35rem;width:auto}
+
+.skyline{position:relative;height:clamp(20rem,62vw,46rem);overflow:hidden}
+.skyline picture img{object-position:50% 62%}
+
+.tiers{padding-block:var(--sec)}
+.tiers .grid{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--line-d)}
+.tier{padding:2rem clamp(1.25rem,2.6vw,2.5rem) 0;border-left:1px solid var(--line-d)}
+.tier:first-child{border-left:0;padding-left:0}
+.tier:last-child{padding-right:0}
+.tier h3{font-weight:500;font-size:1.125rem;color:#fff}
+.tier .price{font-weight:200;font-size:clamp(2.5rem,4.6vw,3.9rem);line-height:1.1;color:#fff;margin:1.1rem 0 1.6rem}
+.tier li{padding:.8rem 0;border-top:1px solid var(--line-d);line-height:1.5;font-size:1rem}
+.cta{display:inline-block;margin-top:clamp(2.5rem,5vw,4rem);padding:1rem 1.9rem;border:1px solid #fff;color:#fff;text-decoration:none;font-weight:500;transition:background .2s,color .2s}
+.cta:hover{background:#fff;color:var(--ink)}
+
+.network{background:var(--ink-2);padding-block:clamp(4rem,8vw,7rem)}
+.network ul{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(2.25rem,4.5vw,3.75rem) clamp(2rem,5vw,4.5rem);align-items:center}
+.network img{height:3.1rem;width:auto;max-width:9.5rem;object-fit:contain}
+.network img.tall{height:4.4rem}
+
+.principal{background:var(--paper);color:var(--on-paper);padding-block:var(--sec)}
+.principal .wrap{display:grid;grid-template-columns:5fr 7fr;gap:clamp(2rem,6vw,6rem);align-items:center}
+.principal img{width:100%;aspect-ratio:1;object-fit:cover;filter:grayscale(1)}
+.principal h2{color:var(--ink)}
+.principal .role{font-size:1.125rem;font-weight:500;color:var(--ink);margin:.6rem 0 1.75rem}
+.principal p+p{margin-top:1.1rem}
+.principal .txt{max-width:36rem}
+
+.contact{position:relative;color:#fff;overflow:hidden}
+.contact::after{content:"";position:absolute;inset:0;background:rgba(17,18,19,.66)}
+.contact .wrap{position:relative;z-index:1;min-height:80vh;min-height:80svh;display:flex;flex-direction:column;justify-content:flex-end;padding-block:var(--sec) 2rem}
+.contact .cta{align-self:flex-start}
+.contact footer{margin-top:clamp(4rem,10vw,8rem);padding-top:1.25rem;border-top:1px solid rgba(255,255,255,.35);display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between;font-size:.9375rem}
+
+@media (max-width:820px){
+ body{font-size:1rem}
+ .hero{align-items:flex-end}
+ .hero img{object-position:72% 50%}
+ .hero::after{background:linear-gradient(0deg,rgba(17,18,19,.82),rgba(17,18,19,.35) 45%,rgba(17,18,19,0) 75%)}
+ .hero .wrap{padding-bottom:max(3rem,env(safe-area-inset-bottom))}
+ .hero h1 span{margin-left:.15em}
+ .about .cols,.tiers .grid,.event,.principal .wrap{grid-template-columns:1fr}
+ .event{gap:1.5rem}
+ .tiers .grid{border-top:0;gap:3.5rem}
+ .tier,.tier:first-child,.tier:last-child{border-left:0;border-top:1px solid #fff;padding:1.5rem 0 0}
+ .principal img{max-width:22rem}
+ .network img{height:2.4rem;max-width:7.5rem}.network img.tall{height:3.6rem}
+}
+@media (max-width:400px){.nav{gap:.95rem;padding-inline:1rem}.nav a{font-size:.8125rem}}
+@media (prefers-reduced-motion:no-preference){
+ .hero img{animation:settle 2.4s cubic-bezier(.16,1,.3,1) both}
+ @keyframes settle{from{transform:scale(1.05)}to{transform:none}}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+<a href="#events">Events</a><a href="#sponsorship">Sponsorship</a><a href="#principal">Principal</a><a href="#contact">Contact</a>
+</nav>
+<main>
+<div class="hero">
+<picture><source media="(max-width:820px)" srcset="assets/hero-1200.webp"><img src="assets/hero-2400.webp" alt="" fetchpriority="high"></picture>
+<div class="wrap"><h1>VREA<span>Vaccaro Real Estate Associates</span></h1></div>
+</div>
+
+<section class="about" aria-labelledby="about-h">
+<div class="wrap">
+<h2 id="about-h">A real estate platform for the capital markets ecosystem.</h2>
+<div class="cols">
+<div><h3>Access</h3><p>We bring together owners, operators, developers and investors who are actively deploying capital.</p></div>
+<div><h3>Insight</h3><p>High-signal environments where relationships are formed and information is shared.</p></div>
+<div><h3>Distribution</h3><p>Connections across the capital markets, where transactions begin.</p></div>
+</div>
+</div>
+</section>
+
+<section class="events" id="events" aria-labelledby="events-h">
+<div class="wrap">
+<h2 id="events-h">Past events</h2>
+
+<article class="event">
+<img src="assets/reserve-800.webp" width="800" height="533" loading="lazy" alt="The Reserve, a private hall lined with collector cars">
+<div class="info">
+<h3>The Reserve</h3>
+<p class="meta"><time datetime="2026-05-14">May 14, 2026</time><br>75 attendees</p>
+<div class="sponsors"><p>Presented by FlipSpaces, with</p>
+<ul class="logos">
+<li class="lead"><img src="assets/logos/flipspaces.webp" alt="FlipSpaces" loading="lazy"></li>
+<li><img src="assets/logos/brooklyn-land-title.webp" alt="Brooklyn Land Title Agency" loading="lazy"></li>
+<li><img class="keep" src="assets/logos/gallagher.webp" alt="Gallagher" loading="lazy"></li>
+<li><img src="assets/logos/mg2.svg" alt="MG2" loading="lazy"></li>
+<li><img src="assets/logos/pulse.webp" alt="Pulse Living" loading="lazy"></li>
+<li><img src="assets/logos/ripco.webp" alt="Ripco Real Estate" loading="lazy"></li>
+<li><img src="assets/logos/tannenbaum.webp" alt="Tannenbaum Helpern" loading="lazy"></li>
+</ul></div>
+</div>
+</article>
+
+<article class="event">
+<img src="assets/east62-1400.webp" srcset="assets/east62-800.webp 800w,assets/east62-1400.webp 1400w" sizes="(max-width:820px) 92vw,44rem" width="1400" height="1271" loading="lazy" alt="Colonnaded roof terrace at 35 East 62nd Street">
+<div class="info">
+<h3>35 East 62nd Street</h3>
+<p class="meta"><time datetime="2026-03-19">March 19, 2026</time><br>75 attendees</p>
+<div class="sponsors"><p>Sponsors</p>
+<ul class="logos">
+<li><img src="assets/logos/flipspaces.webp" alt="FlipSpaces" loading="lazy"></li>
+<li><img src="assets/logos/bkrea.webp" alt="BKREA" loading="lazy"></li>
+<li><img src="assets/logos/mss.webp" alt="Meister Seelig &amp; Schuster" loading="lazy"></li>
+<li><img src="assets/logos/eliseai.webp" alt="EliseAI" loading="lazy"></li>
+<li><img src="assets/logos/prismera.webp" alt="Prismera" loading="lazy"></li>
+</ul></div>
+</div>
+</article>
+
+<article class="event">
+<img src="assets/waldorf-1400.webp" srcset="assets/waldorf-800.webp 800w,assets/waldorf-1400.webp 1400w" sizes="(max-width:820px) 92vw,44rem" width="1400" height="933" loading="lazy" alt="The lobby of the Waldorf Astoria New York">
+<div class="info">
+<h3>The Waldorf Astoria</h3>
+<p class="meta"><time datetime="2025-11-13">November 13, 2025</time><br>50 attendees</p>
+<div class="sponsors"><p>Sponsors</p>
+<ul class="logos">
+<li><img src="assets/logos/eliseai.webp" alt="EliseAI" loading="lazy"></li>
+<li><img src="assets/logos/ipa.webp" alt="Institutional Property Advisors" loading="lazy"></li>
+<li><img src="assets/logos/newmark.svg" alt="Newmark" loading="lazy"></li>
+<li><img src="assets/logos/vector.webp" alt="Vector New York" loading="lazy"></li>
+<li><img src="assets/logos/partner.webp" alt="Partner Engineering and Science" loading="lazy"></li>
+<li><img src="assets/logos/mg2.svg" alt="MG2" loading="lazy"></li>
+<li><img src="assets/logos/northspyre.svg" alt="Northspyre" loading="lazy"></li>
+<li><img src="assets/logos/runwise.svg" alt="Runwise" loading="lazy"></li>
+</ul></div>
+</div>
+</article>
+</div>
+</section>
+
+<div class="skyline"><picture><source media="(max-width:820px)" srcset="assets/skyline-1200.webp"><img src="assets/skyline-2400.webp" alt="Lower Manhattan seen from the water" loading="lazy"></picture></div>
+
+<section class="tiers" id="sponsorship" aria-labelledby="tiers-h">
+<div class="wrap">
+<h2 id="tiers-h">Sponsorship</h2>
+<div class="grid">
+<div class="tier"><h3>Exclusive Category</h3><p class="price">$10,000</p><ul><li>Only sponsor in your category</li><li>4 VIP passes</li><li>A limited number of additional approved invitations to host existing clients</li><li>Speaking moment: 3–5 minute welcome remarks or sponsor message</li><li>Post-event attendee list</li><li>Premium logo placement</li></ul></div>
+<div class="tier"><h3>Premier Access</h3><p class="price">$5,000</p><ul><li>3 VIP passes</li><li>Priority sponsor placement</li><li>Pre-event email mention</li><li>Recognition in opening remarks</li><li>Social media amplification</li></ul></div>
+<div class="tier"><h3>Partner Access</h3><p class="price">$2,500</p><ul><li>2 VIP passes</li><li>Name recognition in welcome remarks</li><li>Logo on pre- and post-event materials</li><li>Social media amplification</li></ul></div>
+</div>
+<a class="cta" href="#contact">Discuss a sponsorship</a>
+</div>
+</section>
+
+<section class="network" aria-label="Partner logos">
+<div class="wrap"><ul>
+<li><img src="assets/logos/acadia.webp" alt="Acadia Realty Trust" loading="lazy"></li>
+<li><img src="assets/logos/cim.webp" alt="CIM" loading="lazy"></li>
+<li><img class="tall" src="assets/logos/city-urban.webp" alt="City Urban Realty" loading="lazy"></li>
+<li><img src="assets/logos/dmg.webp" alt="DMG Investments" loading="lazy"></li>
+<li><img class="tall" src="assets/logos/jpmorgan.webp" alt="J.P. Morgan" loading="lazy"></li>
+<li><img src="assets/logos/kings.webp" alt="Kings Capital" loading="lazy"></li>
+<li><img class="tall" src="assets/logos/kre.webp" alt="Kushner Real Estate Group" loading="lazy"></li>
+<li><img class="tall" src="assets/logos/metroloft.webp" alt="Metroloft" loading="lazy"></li>
+<li><img src="assets/logos/te.webp" alt="TE" loading="lazy"></li>
+<li><img class="tall" src="assets/logos/tishman.webp" alt="Tishman Speyer" loading="lazy"></li>
+<li><img src="assets/logos/toll.webp" alt="Toll Brothers" loading="lazy"></li>
+</ul></div>
+</section>
+
+<section class="principal" id="principal" aria-labelledby="principal-h">
+<div class="wrap">
+<img src="assets/dylan-vaccaro-774.webp" width="774" height="774" loading="lazy" alt="Dylan Vaccaro">
+<div class="txt">
+<h2 id="principal-h">Dylan Vaccaro</h2>
+<p class="role">Principal</p>
+<p>Dylan leads VREA, convening the owners, operators, developers and investors who are actively deploying capital.</p>
+</div>
+</div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="contact-h">
+<picture><source media="(max-width:820px)" srcset="assets/bridge-1200.webp"><img src="assets/bridge-2400.webp" alt="" loading="lazy"></picture>
+<div class="wrap">
+<h2 id="contact-h">Attend or sponsor an event.</h2>
+<a class="cta" href="https://www.linkedin.com/company/vreaholdings/" target="_blank" rel="noopener">Contact VREA on LinkedIn</a>
+<footer><span>Vaccaro Real Estate Associates</span><span>New York</span></footer>
+</div>
+</section>
+</main>
+</body>
+</html>
