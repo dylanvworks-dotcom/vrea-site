@@ -236,7 +236,7 @@ Mail programs drop much of what the website relies on. The values in this sectio
 - **Footer:** the full name, "New York", a postal address and a working unsubscribe link. Commercial email needs both of the last two; get the address from Dylan.
 - **Before sending:** test in Gmail, Outlook and Apple Mail, on a phone, with images off, and in dark mode.
 
-Starting point:
+The finished template is `email/campaign.html`: copy it for each campaign. Its structure, in short:
 
 ```html
 <!DOCTYPE html>
